@@ -14,3 +14,95 @@
 1. Deployment Automation – GitHub Actions automates frontend deployment.
 2. Frontend – Amazon CloudFront and Amazon S3 deliver the web application to users.
 3. Backend – Amazon API Gateway, AWS Lambda, DynamoDB, S3, and Amazon SES process and manage submitted feedback.
+
+- This architecture represents a serverless feedback management application built on AWS. It allows users to access a web application, submit feedback through a form, upload supporting PDF documents, and receive email notifications. The architecture has three main components: deployment automation, frontend, and backend.
+- For deployment automation, I use GitHub Actions to automate the frontend build and deployment process. The generated static files are uploaded to a private S3 bucket. On the frontend, Amazon CloudFront acts as the content delivery network. It retrieves the static files from S3 and delivers the feedback web application to users with low latency.
+- When a user completes the feedback form and attaches a PDF document, the application submits the information to Amazon API Gateway. API Gateway invokes an AWS Lambda function, which handles the backend processing.
+- Lambda validates the submission, stores the feedback information in DynamoDB, uploads the PDF document to a separate S3 bucket, and sends an email notification through Amazon SES.
+- I chose this serverless architecture because it reduces infrastructure management, supports automatic scaling, and uses managed AWS services. It also allows the frontend and backend to scale independently while keeping the solution modular and cost-efficient.
+
+## Deployment automation – GitHub Actions
+- GitHub Actions is responsible for automating the deployment of the frontend application.
+- The deployment workflow typically performs these operations:
+  1. A developer pushes updated frontend code to GitHub.
+  2. GitHub Actions detects the code changes.
+  3. The workflow installs dependencies and builds the frontend application.
+  4. The generated build files are uploaded to the private Amazon S3 bucket.
+  5. CloudFront delivers the updated application to users.
+- Benefit: Reduces manual deployment activities and makes frontend releases more consistent.
+
+## Frontend architecture
+- The frontend contains three main components.
+
+<img width="667" height="354" alt="Screenshot 2026-11-27 at 6 25 18 PM" src="https://github.com/user-attachments/assets/5b3e030e-678d-450e-a8f7-78d40a891160" />
+
+### Amazon CloudFront
+- Amazon CloudFront acts as the entry point for users accessing the feedback application.
+- Its responsibilities include:
+• Delivering frontend content to users.
+• Caching static resources such as HTML, CSS, JavaScript, and images.
+• Reducing latency by serving cached content from edge locations.
+• Providing HTTPS support and integration with AWS security services.
+
+### Feedback Web Application
+- This is the frontend interface users interact with.
+- It provides functionality for:
+  • Opening the feedback application.
+  • Completing feedback forms.
+  • Attaching PDF documents.
+  • Submitting feedback to the backend API.
+- The application communicates with the backend through API Gateway.
+
+### Amazon S3 – Private Frontend Storage
+- Amazon S3 stores the frontend build artifacts.
+- CloudFront retrieves the static content from this private bucket and delivers it to users.
+- The bucket should remain private, with CloudFront granted access through Origin Access Control (OAC), rather than making the bucket publicly accessible.
+
+## Backend architecture
+- The backend processes feedback submissions and distributes the information to the appropriate AWS services.
+
+<img width="1149" height="350" alt="Screenshot 2026-11-27 at 6 28 02 PM" src="https://github.com/user-attachments/assets/fcbe07c7-497c-4ef4-9daf-bc1c5b118c1d" />
+
+### Amazon API Gateway
+- API Gateway provides the API endpoint for receiving feedback submissions. When users submit feedback through the frontend, API Gateway receives the request. API gateway will be used to integrate our Frontend and Backend.
+- Its responsibilities include:
+  • Exposing HTTP API endpoints.
+  • Receiving feedback form data.
+  • Forwarding requests to AWS Lambda.
+  • Supporting API request validation and authorization configurations.
+
+### AWS Lambda
+- AWS Lambda executes the backend business logic. Lambda processes the incoming feedback request.
+- Its responsibilities include:
+  1. Receiving the request from API Gateway.
+  2. Validating the submitted feedback.
+  3. Processing the associated PDF document.
+  4. Saving feedback information in DynamoDB.
+  5. Uploading the PDF document to S3.
+  6. Triggering email notifications through SES.
+- Lambda is serverless, meaning there is no need to provision or manage EC2 instances for this backend processing.
+
+### Amazon DynamoDB
+- Amazon DynamoDB stores submitted feedback records. Lambda sends feedback information to DynamoDB.
+- Example information stored includes:
+  • Feedback ID.
+  • User-submitted feedback.
+  • Submission timestamp.
+  • PDF document reference.
+  • Processing status.
+- DynamoDB provides a managed NoSQL database that can scale based on application demand.
+
+### Amazon S3 – PDF Storage
+- Amazon S3 stores uploaded PDF documents.
+T- he backend uses a separate S3 bucket or storage location for uploaded PDF documents. When Lambda processes a submission, it uploads the PDF to S3.
+- DynamoDB stores the associated document reference, allowing the application to associate feedback records with their uploaded documents.
+
+### Amazon SES
+- Amazon Simple Email Service (SES) sends email notifications. After processing a feedback submission, Lambda uses Amazon SES to send an email notification.
+- For example, the notification can inform an administrator that new feedback has been submitted.
+- The email may contain the feedback reference number and submission details.
+
+## Implementation
+- Let us now implement our architecture on AWS Management console. Amazon CloudFront is a Content delivery network (CDN). AWS CloudFront allows you to improve your latency that reduce or gives you a low latency and then people can access your application globally without any latency.
+- Lambda will do all the major processing, that is from storing our feedback into a DynamoDB table, uploading the Pdf file to the S3 bucket and using the same Lambda, we will send an email through SES.
+- We will integrate our Frontend and Backend using REST API, that will be created using API Gateway. And at the end if it all, we will integrate our solution through CI/CD process whereby we will be using GitHub Actions, so that we can easily make changes to our Frontend code and deploy them into our S3 bucket.
