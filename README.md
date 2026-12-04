@@ -119,12 +119,29 @@ T- he backend uses a separate S3 bucket or storage location for uploaded PDF doc
 
 - Click on “Amazon Simple Email Service”
 - Click on “Identities”
+
+<img width="1865" height="515" alt="Screenshot 2026-12-04 at 12 48 05 PM" src="https://github.com/user-attachments/assets/51ac2775-1f62-4e60-b1f6-3a4ac1861dd2" />
+
 - Click on “Create Identity”
 - On “Identity Type”, select “Email address”
 - Enter the email address
+
+<img width="1862" height="389" alt="Screenshot 2026-12-04 at 12 50 18 PM" src="https://github.com/user-attachments/assets/1bc26d6f-20b3-4bb7-a29b-46ee60fc06c1" />
+
 - Click on “Create Identity”
+
+<img width="1540" height="311" alt="Screenshot 2026-12-04 at 12 51 23 PM" src="https://github.com/user-attachments/assets/c9c75e8c-bbd2-4569-9a8f-161a689902fe" />
+
 - Go to your email address and confirm ownership of this identity.
 - Click on the link
+
+<img width="897" height="331" alt="Screenshot 2026-12-04 at 12 52 08 PM" src="https://github.com/user-attachments/assets/4cebe8d7-4627-4f57-847c-69ddc5255844" />
+
 - The email address has been verified. Go back to Amazon SES
+
+<img width="1235" height="325" alt="Screenshot 2026-12-04 at 12 52 35 PM" src="https://github.com/user-attachments/assets/7092cbee-d5cf-43ad-859a-50fde9e46c9e" />
+
 - Click on “Identities”
 - You can see that the email address has been verified.
+
+<img width="1541" height="289" alt="Screenshot 2026-12-04 at 12 53 31 PM" src="https://github.com/user-attachments/assets/ee945571-ba9b-434f-bddd-82a2958bfd83" />
