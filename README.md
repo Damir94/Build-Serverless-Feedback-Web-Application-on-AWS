@@ -106,3 +106,25 @@ T- he backend uses a separate S3 bucket or storage location for uploaded PDF doc
 - Let us now implement our architecture on AWS Management console. Amazon CloudFront is a Content delivery network (CDN). AWS CloudFront allows you to improve your latency that reduce or gives you a low latency and then people can access your application globally without any latency.
 - Lambda will do all the major processing, that is from storing our feedback into a DynamoDB table, uploading the Pdf file to the S3 bucket and using the same Lambda, we will send an email through SES.
 - We will integrate our Frontend and Backend using REST API, that will be created using API Gateway. And at the end if it all, we will integrate our solution through CI/CD process whereby we will be using GitHub Actions, so that we can easily make changes to our Frontend code and deploy them into our S3 bucket.
+
+## Create Identity on Amazon Simple Email Service
+- Let us create an Identity on Amazon Simple Email Service with the email address we will be using to get notifications.
+- Go to Amazon Management Console
+
+<img width="779" height="557" alt="Screenshot 2026-12-04 at 12 44 56 PM" src="https://github.com/user-attachments/assets/2703fb4b-c269-4f4f-87a2-c6dd9866ff36" />
+
+- Search for “SES”
+
+<img width="869" height="374" alt="Screenshot 2026-12-04 at 12 46 31 PM" src="https://github.com/user-attachments/assets/5d28ec90-cbe8-4af4-bbec-e69c1e006b90" />
+
+- Click on “Amazon Simple Email Service”
+- Click on “Identities”
+- Click on “Create Identity”
+- On “Identity Type”, select “Email address”
+- Enter the email address
+- Click on “Create Identity”
+- Go to your email address and confirm ownership of this identity.
+- Click on the link
+- The email address has been verified. Go back to Amazon SES
+- Click on “Identities”
+- You can see that the email address has been verified.
