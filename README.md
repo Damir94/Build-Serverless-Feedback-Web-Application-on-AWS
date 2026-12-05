@@ -145,3 +145,39 @@ T- he backend uses a separate S3 bucket or storage location for uploaded PDF doc
 - You can see that the email address has been verified.
 
 <img width="1541" height="289" alt="Screenshot 2026-12-04 at 12 53 31 PM" src="https://github.com/user-attachments/assets/ee945571-ba9b-434f-bddd-82a2958bfd83" />
+
+## Create S3 Bucket for PDF Storage
+- Let us create the S3 bucket for storage of PDF file. This bucket will be created in the Backend. We will call this S3 bucket “backend-s3-bucket77”.
+
+<img width="1191" height="454" alt="Screenshot 2026-12-05 at 12 28 29 PM" src="https://github.com/user-attachments/assets/dcb5e8aa-c387-4e79-af10-b1f76c4be9bf" />
+
+- Go to AWS Management Console
+- Search for “S3”
+- Click on “S3
+
+<img width="1830" height="528" alt="Screenshot 2026-12-05 at 12 29 59 PM" src="https://github.com/user-attachments/assets/2cc470e5-8f85-4401-86e0-7d5b891c7387" />
+
+- Click on “Create Bucket”
+- On “Bucket Type”, we will use “General Purpose”
+- On “Bucket Namespace”, select “Global Namespace”
+- Let us give the bucket a name. We will call it “backend-s3-bucket7777”
+
+<img width="1844" height="766" alt="Screenshot 2026-12-05 at 12 31 25 PM" src="https://github.com/user-attachments/assets/7aa74639-29e5-40a0-9576-8a3dcbb9c880" />
+
+- Scroll down to “Object Ownership”
+- On “Object Ownership”, select “ACLs disabled (recommended)”
+- On “Block Public Access Settings for this bucket”, check the box “Block All Public Access”
+
+<img width="1875" height="249" alt="Screenshot 2026-12-05 at 12 33 33 PM" src="https://github.com/user-attachments/assets/19e4630f-a3eb-4e51-99eb-139653b6ef23" />
+
+- For “Bucket Versioning”, select “Disable”
+
+<img width="1881" height="413" alt="Screenshot 2026-12-05 at 12 34 30 PM" src="https://github.com/user-attachments/assets/d2202ac6-d4e3-47c3-9254-aaf3501a0d09" />
+
+- On “Encryption Type”, select “Server-side encryption with Amazon S3 managed keys (SSE-S3)”
+- On “Bucket Key”, select “Enable”
+
+<img width="1868" height="608" alt="Screenshot 2026-12-05 at 12 35 26 PM" src="https://github.com/user-attachments/assets/b5507889-528f-42e3-afcf-08e991d6e20e" />
+
+- Click on “Create Bucket”
+- The bucket has been created.
