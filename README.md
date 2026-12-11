@@ -184,5 +184,31 @@ T- he backend uses a separate S3 bucket or storage location for uploaded PDF doc
 
 ## Create DynamoDB Table
 - Let us create the DynamoDB table. Go to AWS Management Console
+
+<img width="1776" height="382" alt="Screenshot 2026-12-11 at 10 47 47 AM" src="https://github.com/user-attachments/assets/59e9fac5-ab68-4f5f-aae9-732aea9ec36f" />
+
 - Search for “DynamoDB”
 - Click on “DynamoDB”
+
+<img width="1847" height="723" alt="Screenshot 2026-12-11 at 10 51 11 AM" src="https://github.com/user-attachments/assets/9adbc55a-2dec-4052-ae44-31185803089d" />
+
+- Let us give the table a name. We will call it “backend-dynamodb-table”
+- For “Partition Key”, I will call it “backend_id”
+
+<img width="1828" height="731" alt="Screenshot 2026-12-11 at 10 52 50 AM" src="https://github.com/user-attachments/assets/1e61b5e4-89ea-4d17-b087-03686c9f107f" />
+
+- On “Table Settings”, we will use “Customize Settings”
+- On “Table Class”, we will use “DynamoDB Standard”
+- On “Capacity Mode”, we will use “On-Demand”
+
+<img width="1836" height="475" alt="Screenshot 2026-12-11 at 10 53 54 AM" src="https://github.com/user-attachments/assets/56175999-c0bb-46bf-9f66-bc498582d21d" />
+
+- For “Warm Throughput”, on “Read units per second”, select “Keep default values”
+- For “Warm Throughput”, on “Write units per second”, select “Keep default values”
+
+<img width="1887" height="313" alt="Screenshot 2026-12-11 at 10 55 42 AM" src="https://github.com/user-attachments/assets/8f141026-8cff-4fb2-bd45-1e4cf7544bee" />
+
+- Scroll down to the end
+- Click on “Create Table”
+- The DynamoDB table is being created. A DynamoDB table is a NoSQL database.
+- The DynamoDB table has been created.
