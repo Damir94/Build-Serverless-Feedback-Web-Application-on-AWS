@@ -181,3 +181,8 @@ T- he backend uses a separate S3 bucket or storage location for uploaded PDF doc
 
 - Click on “Create Bucket”
 - The bucket has been created.
+
+## Create DynamoDB Table
+- Let us create the DynamoDB table. Go to AWS Management Console
+- Search for “DynamoDB”
+- Click on “DynamoDB”
