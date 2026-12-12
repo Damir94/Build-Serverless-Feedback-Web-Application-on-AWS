@@ -212,3 +212,9 @@ T- he backend uses a separate S3 bucket or storage location for uploaded PDF doc
 - Click on “Create Table”
 - The DynamoDB table is being created. A DynamoDB table is a NoSQL database.
 - The DynamoDB table has been created.
+
+## Create Lambda Function
+- Let us create the Lambda function. Go to the AWS Management Console
+- Search for “Lambda”
+- Click on “Lambda”
+- Click on “Create an Event Function”
