@@ -214,7 +214,41 @@ T- he backend uses a separate S3 bucket or storage location for uploaded PDF doc
 - The DynamoDB table has been created.
 
 ## Create Lambda Function
+
+<img width="1692" height="338" alt="Screenshot 2026-12-19 at 10 33 38 AM" src="https://github.com/user-attachments/assets/831a24d7-7c89-48db-b27a-99047770ebbf" />
+
 - Let us create the Lambda function. Go to the AWS Management Console
 - Search for “Lambda”
 - Click on “Lambda”
 - Click on “Create an Event Function”
+
+<img width="1872" height="748" alt="Screenshot 2026-12-19 at 10 37 35 AM" src="https://github.com/user-attachments/assets/8a1f5f85-f812-4e20-ac91-dd7e0050dc83" />
+
+- On “Option”, we will select “Author from Scratch”
+- On “Function Name”, we will call it “backendFunction”
+- On “Runtime”, click on the drop down
+- Select the latest version of Python
+- Click on “Create Even Function”
+
+<img width="1874" height="809" alt="Screenshot 2026-12-19 at 10 40 04 AM" src="https://github.com/user-attachments/assets/3441c435-a5f4-4bef-afc6-20272023579b" />
+
+- Replace this code with the code in the “backendFunction.py” file in our “Lambda” folder in the GitHub repository.
+
+<img width="1860" height="412" alt="Screenshot 2026-12-19 at 10 42 00 AM" src="https://github.com/user-attachments/assets/c95f3c3f-5292-465e-9941-1de8c0b739d4" />
+
+- Scroll down to the variables.
+- In the code, we have some variables we have to configure.
+- Let us configure the variables. Click on the “Configuration” tab
+- Click on “Environment Variables”
+
+<img width="1888" height="608" alt="Screenshot 2026-12-19 at 10 48 41 AM" src="https://github.com/user-attachments/assets/fe7799f8-e5db-4cbd-a0a7-7c25558136b2" />
+
+- Click on “Edit”
+- Click on “Add Environment Variables”
+- Enter the keys
+- Now, let us enter the “Values”. Make sure the email you are using has been verified on Amazon SES.
+- Click on “Save”
+
+<img width="1885" height="848" alt="Screenshot 2026-12-19 at 10 49 20 AM" src="https://github.com/user-attachments/assets/85a70cc2-2671-474d-98c3-de080ac3287a" />
+
+- We are done with the Lambda function.
